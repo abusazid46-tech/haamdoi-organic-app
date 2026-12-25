@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Haamdoi Organic (হামদৈ) | Pure Farm Produce of Assam</title>
+  <meta name="description" content="Shop 100% pure organic cold pressed mustard oil, Chokuwa magic brown rice, native millets & spices directly from Jorhat, Assam farmers." />
+  <meta name="theme-color" content="#1A472A" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Desktop Simulator Control Toolbar -->
+  <header class="simulator-toolbar" id="simulatorToolbar">
+    <div class="toolbar-brand">
+      <img src="/logo.png" alt="Haamdoi Organic" class="toolbar-logo" />
+      <div>
+        <span class="toolbar-title">Haamdoi Organic Studio</span>
+        <span class="toolbar-badge">Mobile App Simulator (iOS & Android)</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <!-- Device Selector -->
+      <div class="device-switch">
+        <button class="tool-btn active" id="btnIphone" data-device="iphone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"></rect><line x1="12" y1="18" x2="12" y2="18.01"></line></svg>
+          iPhone 16 Pro
+        </button>
+        <button class="tool-btn" id="btnPixel" data-device="pixel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"></rect><circle cx="12" cy="5" r="0.8"></circle></svg>
+          Pixel 9 Pro
+        </button>
+        <button class="tool-btn" id="btnFull" data-device="full">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          Responsive Fullscreen
+        </button>
+      </div>
+
+      <!-- Quick Action: Reset Demo / Install / Share -->
+      <button class="tool-btn primary-glow" id="btnApplyCouponHeader">
+        🎟️ 20% Off: HAAMDOI20
+      </button>
+      <button class="tool-btn" id="btnCallSupport" title="Call Farm Support">
+        📞 +91 6913100301
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main class="viewport-stage" id="viewportStage">
+    <!-- Mobile Device Enclosure -->
+    <div class="device-frame iphone-frame" id="deviceFrame">
+      
+      <!-- Native Mobile Status Bar -->
+      <div class="mobile-status-bar" id="statusBar">
+        <span class="status-time" id="statusClock">9:41</span>
+        <!-- Dynamic Island / Punch Hole Notch -->
+        <div class="device-notch" id="deviceNotch">
+          <div class="notch-camera"></div>
+          <div class="notch-speaker"></div>
+        </div>
+        <div class="status-icons">
+          <span class="network-tag">5G</span>
+          <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor">
+            <path d="M0 2C3.3 0 7.7 0 11 2L5.5 8L0 2Z" opacity="0.3"></path>
+            <path d="M2.5 5C4.7 3.6 7.3 3.6 9.5 5L6 9L2.5 5Z"></path>
+          </svg>
+          <div class="battery-pill">
+            <div class="battery-level"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Scrollable App Body -->
+      <div class="app-viewport" id="appViewport">
+        <!-- Rendered App Views injected by main.js -->
+        <div id="appContainer"></div>
+      </div>
+
+      <!-- Native Bottom Home Indicator -->
+      <div class="device-home-indicator"></div>
+    </div>
+  </main>
+
+  <!-- Location Picker Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="locationModal" style="display: none;">
+    <div class="bottom-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title">Select Delivery Location</h3>
+          <p class="sheet-sub">Delivering fresh from Jorhat Organic Fields</p>
+        </div>
+        <button class="close-sheet-btn" id="btnCloseLocation">&times;</button>
+      </div>
+      <div class="location-list" id="locationList"></div>
+    </div>
+  </div>
+
+  <!-- Product Detail Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="productModal" style="display: none;">
+    <div class="bottom-sheet product-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-badge" id="modalProductBadge">100% Cold Pressed</span>
+        <button class="close-sheet-btn" id="btnCloseProduct">&times;</button>
+      </div>
+      <div class="modal-product-body" id="modalProductBody">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart / Basket Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="cartModal" style="display: none;">
+    <div class="bottom-sheet cart-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title">My Organic Basket 🧺</h3>
+          <p class="sheet-sub" id="cartSheetSub">2 items from Jorhat Farm</p>
+        </div>
+        <button class="close-sheet-btn" id="btnCloseCart">&times;</button>
+      </div>
+      <div class="modal-cart-body" id="modalCartBody">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment / UPI Processing Modal -->
+  <div class="modal-backdrop" id="upiModal" style="display: none;">
+    <div class="bottom-sheet upi-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">1-Tap UPI Secure Payment</h3>
+        <button class="close-sheet-btn" id="btnCloseUpi">&times;</button>
+      </div>
+      <div class="upi-modal-content" id="upiModalContent">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Confirmation Screen -->
+  <div class="modal-backdrop" id="successModal" style="display: none;">
+    <div class="bottom-sheet success-sheet">
+      <div class="success-icon-wrap">
+        <div class="success-ring"></div>
+        <span class="success-check">✓</span>
+      </div>
+      <h2 class="success-title">Order Confirmed!</h2>
+      <p class="success-sub" id="successOrderNumber">Order #HMD-2026-9842</p>
+      <div class="success-card">
+        <div class="success-row">
+          <span>Estimated Delivery</span>
+          <strong id="successDeliveryTime">Today by 6:00 PM</strong>
+        </div>
+        <div class="success-row">
+          <span>Delivery Address</span>
+          <span id="successAddress">Boruah Cariali, Jorhat</span>
+        </div>
+        <div class="success-row">
+          <span>Payment Status</span>
+          <span class="paid-chip">✓ Paid via UPI</span>
+        </div>
+      </div>
+      <div class="farm-thankyou-note">
+        🌾 <em>"Thank you for supporting traditional smallholder farmers of Assam. Your purchase preserves indigenous farming heritage."</em>
+      </div>
+      <button class="btn-primary full-width" id="btnContinueShopping">Continue Exploring Produce</button>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification Container -->
+  <div class="toast-shelf" id="toastShelf"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
